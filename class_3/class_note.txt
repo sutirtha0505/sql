@@ -1,0 +1,134 @@
+Length of String in MySQL:
+mysql> SELECT LENGTH('Hello');
++-----------------+
+| LENGTH('Hello') |
++-----------------+
+|               5 |
++-----------------+
+1 row in set (0.031 sec)
+
+mysql> SELECT LENGTH('Hello World!');
++------------------------+
+| LENGTH('Hello World!') |
++------------------------+
+|                     12 |
++------------------------+
+1 row in set (0.000 sec)
+
+
+Concatination in MySQL:
+mysql> SELECT CONCAT('Hello', ' World!');
++----------------------------+
+| CONCAT('Hello', ' World!') |
++----------------------------+
+| Hello World!               |
++----------------------------+
+1 row in set (0.004 sec)
+
+Substring from some index:
+Generally : SELECT SUBSTR('String', index);
+mysql> SELECT SUBSTR('hello World!', 2);
++---------------------------+
+| SUBSTR('hello World!', 2) |
++---------------------------+
+| ello World!               |
++---------------------------+
+1 row in set (0.002 sec)
+
+Substring from some index and character
+Generally; SELECT SUBSTR('String', index, character);
+mysql> SELECT SUBSTR('hello World!', 2, 7);
++------------------------------+
+| SUBSTR('hello World!', 2, 7) |
++------------------------------+
+| ello Wo                      |
++------------------------------+
+1 row in set (0.003 sec)
+
+Show the record of the employees whose name has more than 4 letters:
+mysql> SELECT * FROM EMPLOYEE WHERE LENGTH(NAME)>4;
++----+-----------+------------+-----------+------------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-----------+------------+-----------+------------+-----------+
+|  2 | Mary Jane | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  4 | Alice     | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi     |
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida     |
++----+-----------+------------+-----------+------------+-----------+
+8 rows in set (0.005 sec)
+
+Remove whitespace using trim
+mysql> SELECT TRIM(' Hello World             ');
++-----------------------------------+
+| TRIM(' Hello World             ') |
++-----------------------------------+
+| Hello World                       |
++-----------------------------------+
+1 row in set (0.005 sec)
+
+Show the index of a letter from the String
+mysql> SELECT INSTR('Hello', 'e');
++---------------------+
+| INSTR('Hello', 'e') |
++---------------------+
+|                   2 |
++---------------------+
+1 row in set (0.004 sec)
+
+Power, Sqrt, round, ceil, floor
+
+mysql> SELECT POWER(10, 2);
+mysql> SELECT SQRT(100);
+mysql> SELECT ROUND(100.2345, 2);
+mysql> SELECT FLOOR(100.32456, 2);
+mysql> SELECT CEIL(100.32145, 2);
+
+Greatest, least, Abs
+
+
+Max salary, min salary, Avarage salary, Sum of salaries, count, 
+mysql> SELECT MAX(SALARY) FROM EMPLOYEE;
+mysql> SELECT MIN(SALARY) FROM EMPLOYEE;
+mysql> SELECT AVG(SALARY) FROM EMPLOYEE;
+mysql> SELECT SUM(SALARY) FROM EMPLOYEE;
+mysql> SELECT COUNT(SALARY) AS 'Total Employee' FROM EMPLOYEE;
+
+3rd max and 3rd min salary
+mysql> SELECT MAX(SALARY) FROM EMPLOYEE WHERE SALARY < (SELECT MAX(SALARY) FROM EMPLOYEE WHERE SALARY < (SELECT MAX(SALARY) FROM EMPLOYEE)); -- 3rd max
+Alternate
+mysql> SELECT SALARY FROM EMPLOYEE ORDER BY SALARY DESC limit 1 offset 2;
+
+mysql> SELECT MIN(SALARY) FROM EMPLOYEE WHERE SALARY > (SELECT MIN(SALARY) FROM EMPLOYEE WHERE SALARY > (SELECT MIN(SALARY) FROM EMPLOYEE)); -- 3rd min
+Alternative
+mysql> SELECT SALARY FROM EMPLOYEE ORDER BY SALARY ASC LIMIT 1 OFFSET 2;
+
+Name of the Employee whose salary is max salary
+mysql> SELECT NAME FROM EMPLOYEE WHERE SALARY = (SELECT MAX(SALARY) FROM EMPLOYEE);
+
+Name of the Employee whose Salary is Second Max salary
+mysql> SELECT NAME FROM EMPLOYEE WHERE SALARY = (SELECT SALARY FROM EMPLOYEE ORDER BY SALARY DESC LIMIT 1 OFFSET 1);
++-------+
+| NAME  |
++-------+
+| Grace |
++-------+
+1 row in set (0.005 sec)
+
+All and Any in MySQL
+
+
+More than one key is known as composite key
+
+
+Use Contraints
+
+CREATE TABLE EMP_NEW (
+    ID INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    NAME VARCHAR(20) NOT NULL,
+    SALARY INT(10) CHECK (CITY IN 'KOLKATA', 'Delhi'),
+    DOB DATE CHECK (DOB >= '2008-01-01'),
+)

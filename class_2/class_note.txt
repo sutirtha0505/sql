@@ -1,0 +1,635 @@
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  1 | John    | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob     | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+---------+------------+-----------+------------+-----------+
+
+This is the Employee Table
+
+Create a table from the existing table
+CREATE TABLE EMPLOYEE1 AS SELECT * FROM EMPLOYEE;
+
+Copy table schema without Data
+Here using 1=2 which is an impossible condition.
+mysql> CREATE TABLE EMPLOYEE2 AS SELECT * FROM EMPLOYEE WHERE 1=2;
+Query OK, 0 rows affected (0.011 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+Now create a table named Teacher where all the field will be same except the ID = TID, NAME = TNAME, DOB, SALARY, CITY = LOCATION and DEPARTMENT is removed
+mysql> CREATE TABLE TEACHER AS SELECT ID AS TID, NAME AS TNAME, CITY AS LOCATION, SALARY, DOB FROM EMPLOYEE;
+Query OK, 10 rows affected (0.012 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM TEACHER;
++-----+---------+-----------+-----------+------------+
+| TID | TNAME   | LOCATION  | SALARY    | DOB        |
++-----+---------+-----------+-----------+------------+
+|   1 | John    | Kolkata   |  50000.00 | 1990-01-01 |
+|   2 | Jane    | Mumbai    |  60000.00 | 1991-01-01 |
+|   3 | Bob     | Delhi     |  70000.00 | 1992-01-01 |
+|   4 | Alice   | Bangalore |  80000.00 | 1993-01-01 |
+|   5 | Charlie | Chennai   |  90000.00 | 1994-01-01 |
+|   6 | David   | Hyderabad | 100000.00 | 1995-01-01 |
+|   7 | Eve     | Pune      | 110000.00 | 1996-01-01 |
+|   8 | Frank   | Ahmedabad | 120000.00 | 1997-01-01 |
+|   9 | Grace   | Mumbai    | 130000.00 | 1998-01-01 |
+|  10 | Heidi   | Delhi     | 140000.00 | 1999-01-01 |
++-----+---------+-----------+-----------+------------+
+10 rows in set (0.000 sec)
+
+mysql> DESC TEACHER;
++----------+---------------+------+-----+---------+-------+
+| Field    | Type          | Null | Key | Default | Extra |
++----------+---------------+------+-----+---------+-------+
+| TID      | int           | NO   |     | 0       |       |
+| TNAME    | varchar(255)  | YES  |     | NULL    |       |
+| LOCATION | varchar(255)  | YES  |     | NULL    |       |
+| SALARY   | decimal(10,2) | YES  |     | NULL    |       |
+| DOB      | date          | YES  |     | NULL    |       |
++----------+---------------+------+-----+---------+-------+
+5 rows in set (0.002 sec)
+
+
+Now want to modify the ID as Primary key Auto incrememnt
+mysql> ALTER TABLE TEACHER
+    -> MODIFY TID INT NOT NULL AUTO_INCREMENT,
+    -> ADD PRIMARY KEY (TID);
+Query OK, 10 rows affected (0.027 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> DESC TEACHER;
++----------+---------------+------+-----+---------+----------------+
+| Field    | Type          | Null | Key | Default | Extra          |
++----------+---------------+------+-----+---------+----------------+
+| TID      | int           | NO   | PRI | NULL    | auto_increment |
+| TNAME    | varchar(255)  | YES  |     | NULL    |                |
+| LOCATION | varchar(255)  | YES  |     | NULL    |                |
+| SALARY   | decimal(10,2) | YES  |     | NULL    |                |
+| DOB      | date          | YES  |     | NULL    |                |
++----------+---------------+------+-----+---------+----------------+
+5 rows in set (0.017 sec)
+
+Now Want to add a column named Dep
+mysql> ALTER TABLE TEACHER
+    -> ADD DEP VARCHAR(100);
+Query OK, 0 rows affected (0.010 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC TEACHER;
++----------+---------------+------+-----+---------+----------------+
+| Field    | Type          | Null | Key | Default | Extra          |
++----------+---------------+------+-----+---------+----------------+
+| TID      | int           | NO   | PRI | NULL    | auto_increment |
+| TNAME    | varchar(255)  | YES  |     | NULL    |                |
+| LOCATION | varchar(255)  | YES  |     | NULL    |                |
+| SALARY   | decimal(10,2) | YES  |     | NULL    |                |
+| DOB      | date          | YES  |     | NULL    |                |
+| DEP      | varchar(100)  | YES  |     | NULL    |                |
++----------+---------------+------+-----+---------+----------------+
+6 rows in set (0.002 sec)
+
+
+Now remove a column
+mysql> ALTER TABLE TEACHER 
+    -> DROP COLUMN HOD;
+Query OK, 0 rows affected (0.013 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC TEACHER;
++----------+---------------+------+-----+---------+----------------+
+| Field    | Type          | Null | Key | Default | Extra          |
++----------+---------------+------+-----+---------+----------------+
+| TID      | int           | NO   | PRI | NULL    | auto_increment |
+| TNAME    | varchar(255)  | YES  |     | NULL    |                |
+| LOCATION | varchar(255)  | YES  |     | NULL    |                |
+| SALARY   | decimal(10,2) | YES  |     | NULL    |                |
+| DOB      | date          | YES  |     | NULL    |                |
+| DEP      | varchar(100)  | YES  |     | NULL    |                |
++----------+---------------+------+-----+---------+----------------+
+6 rows in set (0.002 sec)
+
+
+Add Dep values for all the Entries
+mysql> UPDATE TEACHER SET DEP = 'Computer Science' WHERE TID = 1;
+Query OK, 1 row affected (0.050 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Biology' WHERE TID = 2;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Political Science' WHERE TID = 3;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Mathematics' WHERE TID = 4;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Physics' WHERE TID = 5;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Chemistry' WHERE TID = 6;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Economics' WHERE TID = 7;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'Stat' WHERE TID = 8;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'English' WHERE TID = 9;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE TEACHER SET DEP = 'History' WHERE TID = 10;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM TEACHER;
++-----+---------+-----------+-----------+------------+-------------------+
+| TID | TNAME   | LOCATION  | SALARY    | DOB        | DEP               |
++-----+---------+-----------+-----------+------------+-------------------+
+|   1 | John    | Kolkata   |  50000.00 | 1990-01-01 | Computer Science  |
+|   2 | Jane    | Mumbai    |  60000.00 | 1991-01-01 | Biology           |
+|   3 | Bob     | Delhi     |  70000.00 | 1992-01-01 | Political Science |
+|   4 | Alice   | Bangalore |  80000.00 | 1993-01-01 | Mathematics       |
+|   5 | Charlie | Chennai   |  90000.00 | 1994-01-01 | Physics           |
+|   6 | David   | Hyderabad | 100000.00 | 1995-01-01 | Chemistry         |
+|   7 | Eve     | Pune      | 110000.00 | 1996-01-01 | Economics         |
+|   8 | Frank   | Ahmedabad | 120000.00 | 1997-01-01 | Stat              |
+|   9 | Grace   | Mumbai    | 130000.00 | 1998-01-01 | English           |
+|  10 | Heidi   | Delhi     | 140000.00 | 1999-01-01 | History           |
++-----+---------+-----------+-----------+------------+-------------------+
+10 rows in set (0.005 sec)
+
+
+Add Entries from EMPLOYEE to TEACHER1 whose salary > 80,000
+
+mysql> CREATE TABLE TEACHER1 AS SELECT * FROM EMPLOYEE WHERE SALARY > 80000;
+Query OK, 6 rows affected (0.128 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM TEACHER1;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+---------+------------+-----------+------------+-----------+
+6 rows in set (0.002 sec)
+
+mysql> DESC TEACHER1;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| ID         | int           | NO   |     | 0       |       |
+| NAME       | varchar(255)  | YES  |     | NULL    |       |
+| DOB        | date          | YES  |     | NULL    |       |
+| SALARY     | decimal(10,2) | YES  |     | NULL    |       |
+| DEPARTMENT | varchar(255)  | YES  |     | NULL    |       |
+| CITY       | varchar(255)  | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+6 rows in set (0.016 sec)
+
+Show the emplyoyees based on their salary
+mysql> SELECT * FROM EMPLOYEE ORDER BY SALARY;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  1 | John    | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob     | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+---------+------------+-----------+------------+-----------+
+10 rows in set (0.001 sec)
+
+mysql> SELECT * FROM EMPLOYEE ORDER BY SALARY DESC;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  3 | Bob     | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  1 | John    | 1990-01-01 |  50000.00 | HR         | Kolkata   |
++----+---------+------------+-----------+------------+-----------+
+10 rows in set (0.001 sec)
+
+Add a new Entry in emplyoyee table
+mysql> INSERT INTO EMPLOYEE(NAME, DOB, SALARY, DEPARTMENT, CITY) VALUES
+    -> ('Tirtharaj', '2005-05-05', 70000, 'SDE', 'Kolkata');
+Query OK, 1 row affected (0.006 sec)
+
+mysql> SELECT * FROM EMPLOYEE;
++----+-----------+------------+-----------+------------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-----------+------------+-----------+------------+-----------+
+|  1 | John      | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Jane      | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob       | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  4 | Alice     | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve       | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi     |
+| 11 | Tirtharaj | 2005-05-05 |  70000.00 | SDE        | Kolkata   |
++----+-----------+------------+-----------+------------+-----------+
+11 rows in set (0.001 sec)
+
+Now sort on the basis of SALARY and NAME
+mysql> SELECT * FROM EMPLOYEE ORDER BY SALARY, NAME;
++----+-----------+------------+-----------+------------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-----------+------------+-----------+------------+-----------+
+|  1 | John      | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Jane      | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob       | 1992-01-01 |  70000.00 | HR         | Delhi     |
+| 11 | Tirtharaj | 2005-05-05 |  70000.00 | SDE        | Kolkata   |
+|  4 | Alice     | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve       | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+-----------+------------+-----------+------------+-----------+
+11 rows in set (0.001 sec)
+
+Show the details of the Employees whose city is in Kolkata or Delhi
+mysql> SELECT * FROM EMPLOYEE WHERE CITY = 'Kolkata' OR CITY = 'Delhi';
++----+-----------+------------+-----------+------------+---------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY    |
++----+-----------+------------+-----------+------------+---------+
+|  1 | John      | 1990-01-01 |  50000.00 | HR         | Kolkata |
+|  3 | Bob       | 1992-01-01 |  70000.00 | HR         | Delhi   |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi   |
+| 11 | Tirtharaj | 2005-05-05 |  70000.00 | SDE        | Kolkata |
++----+-----------+------------+-----------+------------+---------+
+4 rows in set (0.002 sec)
+
+mysql> SELECT * FROM EMPLOYEE WHERE CITY IN ('Kolkata', 'Delhi');
++----+-----------+------------+-----------+------------+---------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY    |
++----+-----------+------------+-----------+------------+---------+
+|  1 | John      | 1990-01-01 |  50000.00 | HR         | Kolkata |
+|  3 | Bob       | 1992-01-01 |  70000.00 | HR         | Delhi   |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi   |
+| 11 | Tirtharaj | 2005-05-05 |  70000.00 | SDE        | Kolkata |
++----+-----------+------------+-----------+------------+---------+
+4 rows in set (0.001 sec)
+
+
+Show the details of the Employees whose city is not in Kolkata or Delhi
+mysql> SELECT * FROM EMPLOYEE WHERE CITY NOT IN ('Kolkata', 'Delhi');
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
++----+---------+------------+-----------+------------+-----------+
+7 rows in set (0.001 sec)
+
+Select where salary ranges b/w 50000 and 70000
+mysql> SELECT * FROM EMPLOYEE WHERE SALARY >= 50000 AND SALARY <= 70000;
++----+-----------+------------+----------+------------+---------+
+| ID | NAME      | DOB        | SALARY   | DEPARTMENT | CITY    |
++----+-----------+------------+----------+------------+---------+
+|  1 | John      | 1990-01-01 | 50000.00 | HR         | Kolkata |
+|  2 | Jane      | 1991-01-01 | 60000.00 | IT         | Mumbai  |
+|  3 | Bob       | 1992-01-01 | 70000.00 | HR         | Delhi   |
+| 11 | Tirtharaj | 2005-05-05 | 70000.00 | SDE        | Kolkata |
++----+-----------+------------+----------+------------+---------+
+4 rows in set (0.002 sec)
+
+mysql> SELECT * FROM EMPLOYEE WHERE SALARY BETWEEN 50000 AND 70000;
++----+-----------+------------+----------+------------+---------+
+| ID | NAME      | DOB        | SALARY   | DEPARTMENT | CITY    |
++----+-----------+------------+----------+------------+---------+
+|  1 | John      | 1990-01-01 | 50000.00 | HR         | Kolkata |
+|  2 | Jane      | 1991-01-01 | 60000.00 | IT         | Mumbai  |
+|  3 | Bob       | 1992-01-01 | 70000.00 | HR         | Delhi   |
+| 11 | Tirtharaj | 2005-05-05 | 70000.00 | SDE        | Kolkata |
++----+-----------+------------+----------+------------+---------+
+4 rows in set (0.002 sec)
+
+Now This is Different, Salary is exactly b/w 50000 and 70000 expect their values then
+mysql> SELECT * FROM EMPLOYEE WHERE SALARY >50000 AND SALARY < 70000;
++----+------+------------+----------+------------+--------+
+| ID | NAME | DOB        | SALARY   | DEPARTMENT | CITY   |
++----+------+------------+----------+------------+--------+
+|  2 | Jane | 1991-01-01 | 60000.00 | IT         | Mumbai |
++----+------+------------+----------+------------+--------+
+1 row in set (0.006 sec)
+
+Select Details where names start with a
+mysql> SELECT * FROM EMPLOYEE WHERE NAME LIKE 'a%';
++----+-------+------------+----------+------------+-----------+
+| ID | NAME  | DOB        | SALARY   | DEPARTMENT | CITY      |
++----+-------+------------+----------+------------+-----------+
+|  4 | Alice | 1993-01-01 | 80000.00 | IT         | Bangalore |
++----+-------+------------+----------+------------+-----------+
+1 row in set (0.004 sec)
+
+Select Details where name ends with e
+mysql> SELECT * FROM EMPLOYEE WHERE NAME LIKE '%e';
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
++----+---------+------------+-----------+------------+-----------+
+5 rows in set (0.001 sec)
+
+Select Details where name's second letter is a
+mysql> SELECT * FROM EMPLOYEE WHERE NAME LIKE '_a%';
++----+-------+------------+-----------+------------+-----------+
+| ID | NAME  | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-------+------------+-----------+------------+-----------+
+|  2 | Jane  | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  6 | David | 1995-01-01 | 100000.00 | IT         | Hyderabad |
++----+-------+------------+-----------+------------+-----------+
+2 rows in set (0.000 sec)
+
+Select Details where name's second last letter is A
+mysql> SELECT * FROM EMPLOYEE WHERE NAME LIKE '%a_';
++----+-----------+------------+----------+------------+---------+
+| ID | NAME      | DOB        | SALARY   | DEPARTMENT | CITY    |
++----+-----------+------------+----------+------------+---------+
+| 11 | Tirtharaj | 2005-05-05 | 70000.00 | SDE        | Kolkata |
++----+-----------+------------+----------+------------+---------+
+1 row in set (0.002 sec)
+
+UPDATE name of a employee whose name was Jane to Mary Jane
+mysql> UPDATE EMPLOYEE SET NAME = 'Mary Jane' WHERE ID = 2;
+Query OK, 1 row affected (0.020 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Increase the Salary of the employees by 50% and change City name to Noida whose name is Tirtharaj
+mysql> UPDATE EMPLOYEE SET SALARY = SALARY + SALARY * 0.5 , CITY = 'Noida' WHERE NAME = 'Tirtharaj';
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM EMPLOYEE;
++----+-----------+------------+-----------+------------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-----------+------------+-----------+------------+-----------+
+|  1 | John      | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Mary Jane | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob       | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  4 | Alice     | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve       | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi     |
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida     |
++----+-----------+------------+-----------+------------+-----------+
+11 rows in set (0.000 sec)
+
+Select details where name contains 'a';
+mysql> SELECT * FROM EMPLOYEE WHERE NAME LIKE '%a%';
++----+-----------+------------+-----------+------------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-----------+------------+-----------+------------+-----------+
+|  2 | Mary Jane | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  4 | Alice     | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida     |
++----+-----------+------------+-----------+------------+-----------+
+7 rows in set (0.001 sec)
+
+Select details where name contains 'a' but doesn't start with 'a':
+mysql> SELECT * FROM EMPLOYEE WHERE NAME LIKE '%a%' AND NAME NOT LIKE 'a%';
++----+-----------+------------+-----------+------------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+-----------+------------+-----------+------------+-----------+
+|  2 | Mary Jane | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida     |
++----+-----------+------------+-----------+------------+-----------+
+6 rows in set (0.041 sec)
+
+Add a column named phone no in the employee table
+mysql> ALTER TABLE EMPLOYEE ADD COLUMN MOBILE_NO VARCHAR(13);
+Query OK, 0 rows affected (0.042 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM EMPLOYEE;
++----+-----------+------------+-----------+------------+-----------+-----------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY      | MOBILE_NO |
++----+-----------+------------+-----------+------------+-----------+-----------+
+|  1 | John      | 1990-01-01 |  50000.00 | HR         | Kolkata   | NULL      |
+|  2 | Mary Jane | 1991-01-01 |  60000.00 | IT         | Mumbai    | NULL      |
+|  3 | Bob       | 1992-01-01 |  70000.00 | HR         | Delhi     | NULL      |
+|  4 | Alice     | 1993-01-01 |  80000.00 | IT         | Bangalore | NULL      |
+|  5 | Charlie   | 1994-01-01 |  90000.00 | HR         | Chennai   | NULL      |
+|  6 | David     | 1995-01-01 | 100000.00 | IT         | Hyderabad | NULL      |
+|  7 | Eve       | 1996-01-01 | 110000.00 | HR         | Pune      | NULL      |
+|  8 | Frank     | 1997-01-01 | 120000.00 | IT         | Ahmedabad | NULL      |
+|  9 | Grace     | 1998-01-01 | 130000.00 | HR         | Mumbai    | NULL      |
+| 10 | Heidi     | 1999-01-01 | 140000.00 | IT         | Delhi     | NULL      |
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida     | NULL      |
++----+-----------+------------+-----------+------------+-----------+-----------+
+11 rows in set (0.001 sec)
+
+Rename the column MOBILE_NO to PH_NO:
+mysql> ALTER TABLE EMPLOYEE 
+    -> RENAME COLUMN MOBILE_NO TO PH_NO;
+Query OK, 0 rows affected (0.021 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC EMPLOYEE;
++------------+---------------+------+-----+---------+----------------+
+| Field      | Type          | Null | Key | Default | Extra          |
++------------+---------------+------+-----+---------+----------------+
+| ID         | int           | NO   | PRI | NULL    | auto_increment |
+| NAME       | varchar(255)  | YES  |     | NULL    |                |
+| DOB        | date          | YES  |     | NULL    |                |
+| SALARY     | decimal(10,2) | YES  |     | NULL    |                |
+| DEPARTMENT | varchar(255)  | YES  |     | NULL    |                |
+| CITY       | varchar(255)  | YES  |     | NULL    |                |
+| PH_NO      | varchar(13)   | YES  |     | NULL    |                |
++------------+---------------+------+-----+---------+----------------+
+7 rows in set (0.014 sec)
+
+Rename table name from Employee1 to EMP1:
+mysql> ALTER TABLE EMPLOYEE1 RENAME TO EMP1;
+Query OK, 0 rows affected (0.017 sec)
+
+mysql> show tables;
++-------------------------+
+| Tables_in_exam_practice |
++-------------------------+
+| EMP1                    |
+| EMPLOYEE                |
+| EMPLOYEE2               |
+| TEACHER                 |
+| TEACHER1                |
++-------------------------+
+5 rows in set (0.004 sec)
+
+Delete Column PH_NO from Table EMPLOYEE
+mysql> ALTER TABLE EMPLOYEE1 RENAME TO EMP1;
+Query OK, 0 rows affected (0.017 sec)
+
+mysql> show tables;
++-------------------------+
+| Tables_in_exam_practice |
++-------------------------+
+| EMP1                    |
+| EMPLOYEE                |
+| EMPLOYEE2               |
+| TEACHER                 |
+| TEACHER1                |
++-------------------------+
+5 rows in set (0.004 sec)
+
+To watch currentdate:
+mysql> SELECT CURDATE();
++------------+
+| CURDATE()  |
++------------+
+| 2026-02-12 |
++------------+
+1 row in set (0.003 sec)
+
+Show year from the current date:
+mysql> SELECT EXTRACT(YEAR FROM CURDATE());
++------------------------------+
+| EXTRACT(YEAR FROM CURDATE()) |
++------------------------------+
+|                         2026 |
++------------------------------+
+1 row in set (0.033 sec)
+
+To display other name fot an attribute:
+mysql> SELECT NAME AS "EMPLOYEE_NAME" FROM EMPLOYEE;
++---------------+
+| EMPLOYEE_NAME |
++---------------+
+| John          |
+| Mary Jane     |
+| Bob           |
+| Alice         |
+| Charlie       |
+| David         |
+| Eve           |
+| Frank         |
+| Grace         |
+| Heidi         |
+| Tirtharaj     |
++---------------+
+11 rows in set (0.000 sec)
+
+Show details of the employees whose DOB is in May:
+mysql> SELECT * FROM EMPLOYEE WHERE EXTRACT(MONTH FROM DOB) = 05;
++----+-----------+------------+-----------+------------+-------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY  |
++----+-----------+------------+-----------+------------+-------+
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida |
++----+-----------+------------+-----------+------------+-------+
+1 row in set (0.003 sec)
+
+Show the ID, Name and the Age of the employees of the EMPLOYEE table:
+mysql> SELECT ID, NAME, TIMESTAMPDIFF(YEAR, DOB, CURDATE()) AS AGE FROM EMPLOYEE;
++----+-----------+------+
+| ID | NAME      | AGE  |
++----+-----------+------+
+|  1 | John      |   36 |
+|  2 | Mary Jane |   35 |
+|  3 | Bob       |   34 |
+|  4 | Alice     |   33 |
+|  5 | Charlie   |   32 |
+|  6 | David     |   31 |
+|  7 | Eve       |   30 |
+|  8 | Frank     |   29 |
+|  9 | Grace     |   28 |
+| 10 | Heidi     |   27 |
+| 11 | Tirtharaj |   20 |
++----+-----------+------+
+11 rows in set (0.001 sec)
+
+Show the record of the employee with oldest and youngest age
+mysql> SELECT * FROM EMPLOYEE 
+    -> WHERE DOB = (SELECT MIN(DOB) FROM EMPLOYEE);
++----+------+------------+----------+------------+---------+
+| ID | NAME | DOB        | SALARY   | DEPARTMENT | CITY    |
++----+------+------------+----------+------------+---------+
+|  1 | John | 1990-01-01 | 50000.00 | HR         | Kolkata |
++----+------+------------+----------+------------+---------+
+1 row in set (0.020 sec)
+
+mysql> SELECT * FROM EMPLOYEE WHERE DOB = (SELECT MAX(DOB) FROM EMPLOYEE);
++----+-----------+------------+-----------+------------+-------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY  |
++----+-----------+------------+-----------+------------+-------+
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida |
++----+-----------+------------+-----------+------------+-------+
+
+
+Show the record of the employee with oldest and youngest age with the age
+mysql> SELECT *, TIMESTAMPDIFF(YEAR, DOB, CURDATE()) FROM EMPLOYEE
+    -> WHERE DOB = (SELECT MIN(DOB) FROM EMPLOYEE);
++----+------+------------+----------+------------+---------+-------------------------------------+
+| ID | NAME | DOB        | SALARY   | DEPARTMENT | CITY    | TIMESTAMPDIFF(YEAR, DOB, CURDATE()) |
++----+------+------------+----------+------------+---------+-------------------------------------+
+|  1 | John | 1990-01-01 | 50000.00 | HR         | Kolkata |                                  36 |
++----+------+------------+----------+------------+---------+-------------------------------------+
+1 row in set (0.005 sec)
+
+mysql> SELECT *, TIMESTAMPDIFF(YEAR, DOB, CURDATE()) AS AGE  FROM EMPLOYEE WHERE DOB = (SELECT MAX(DOB) FROM EMPLOYEE);
++----+-----------+------------+-----------+------------+-------+------+
+| ID | NAME      | DOB        | SALARY    | DEPARTMENT | CITY  | AGE  |
++----+-----------+------------+-----------+------------+-------+------+
+| 11 | Tirtharaj | 2005-05-05 | 105000.00 | SDE        | Noida |   20 |
++----+-----------+------------+-----------+------------+-------+------+
+1 row in set (0.003 sec)
+
+
+

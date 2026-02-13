@@ -1,0 +1,78 @@
+Foreign Key: When a primary key of a table becoms non primary key of another table to establish connection with that table, then that non primary key will be known as the Foreign Key with respect to the table .
+Suppose their are three tables:
+EMP(EID, ENAME, SALARY), DEP(DID, DNAME), WORK(DID, EID)
+
+CREATE TABLE EMP (
+    EID VARCHAR(255) PRIMARY KEY,
+    ENAME VARCHAR(255),
+    SALARY INT(10)
+);
+
+CREATE TABLE DEP (
+    DID INT AUTO_INCREMENT PRIMARY KEY,
+    DNAME VARCHAR(20)
+);
+
+CREATE TABLE WORK (
+    EID VARCHAR(255),
+    DID INT,
+    FOREIGN KEY(DID) REFERENCES DEP(DID),
+    FOREIGN KEY(EID) REFERENCES EMP(EID)
+);
+Insert values in the tables
+INSERT INTO EMP VALUES
+    (uuid(), 'Varun Dhawan', 100000),
+    (uuid(), 'Alia Bhatt', 120000),
+    (uuid(), 'Ranveer Singh', 150000),
+    (uuid(), 'Deepika Padukone', 200000),
+    (uuid(), 'Shahrukh Khan', 300000),
+    (uuid(), 'Salman Khan', 250000),
+    (uuid(), 'Amitabh Bachchan', 400000),
+    (uuid(), 'Akshay Kumar', 350000),
+    (uuid(), 'Hrithik Roshan', 180000),
+    (uuid(), 'Ranbir Kapoor', 220000),
+    (uuid(), 'Katrina Kaif', 130000),
+    (uuid(), 'Priyanka Chopra', 170000),
+    (uuid(), 'Anushka Sharma', 160000),
+    (uuid(), 'Kareena Kapoor', 140000);
+
+INSERT INTO DEP (DNAME) VALUES
+    ('HR'),
+    ('IT'),
+    ('Finance'),
+    ('Marketing'),
+    ('Sales');
+
+INSERT INTO WORK VALUES
+((SELECT EID FROM EMP WHERE ENAME = 'Varun Dhawan'), (SELECT DID FROM DEP WHERE DNAME = 'Marketing')),
+((SELECT EID FROM EMP WHERE ENAME = 'Alia Bhatt'), (SELECT DID FROM DEP WHERE DNAME = 'Sales')),
+((SELECT EID FROM EMP WHERE ENAME = 'Ranveer Singh'), (SELECT DID FROM DEP WHERE DNAME = 'Marketing')),
+((SELECT EID FROM EMP WHERE ENAME = 'Deepika Padukone'), (SELECT DID FROM DEP WHERE DNAME = 'HR')),
+((SELECT EID FROM EMP WHERE ENAME = 'Shahrukh Khan'), (SELECT DID FROM DEP WHERE DNAME = 'Finance')),
+((SELECT EID FROM EMP WHERE ENAME = 'Salman Khan'), (SELECT DID FROM DEP WHERE DNAME = 'Finance')),
+((SELECT EID FROM EMP WHERE ENAME = 'Amitabh Bachchan'), (SELECT DID FROM DEP WHERE DNAME = 'IT')),
+((SELECT EID FROM EMP WHERE ENAME = 'Akshay Kumar'), (SELECT DID FROM DEP WHERE DNAME = 'Marketing')),
+((SELECT EID FROM EMP WHERE ENAME = 'Hrithik Roshan'), (SELECT DID FROM DEP WHERE DNAME = 'Marketing')),
+((SELECT EID FROM EMP WHERE ENAME = 'Ranbir Kapoor'), (SELECT DID FROM DEP WHERE DNAME = 'IT')),
+((SELECT EID FROM EMP WHERE ENAME = 'Katrina Kaif'), (SELECT DID FROM DEP WHERE DNAME = 'Marketing')),
+((SELECT EID FROM EMP WHERE ENAME = 'Priyanka Chopra'), (SELECT DID FROM DEP WHERE DNAME = 'Marketing')),
+((SELECT EID FROM EMP WHERE ENAME = 'Anushka Sharma'), (SELECT DID FROM DEP WHERE DNAME = 'IT')),
+((SELECT EID FROM EMP WHERE ENAME = 'Kareena Kapoor'), (SELECT DID FROM DEP WHERE DNAME = 'HR'));
+
+Person who works in marketing with name
+SELECT ENAME, DNAME FROM EMP,WORK,DEP WHERE EMP.EID = WORK.EID AND DEP.DID = WORK.DID AND DNAME = 'Marketing';
+
+Display Department Name where Anushka Sharma is Working
+SELECT DNAME FROM DEP,EMP,WORK WHERE EMP.EID = WORK.EID AND DEP.DID = WORK.DID AND ENAME = 'Anushka Sharma';
+
+Display Emp name who works on IT
+SELECT ENAME,DNAME FROM EMP,DEP,WORK WHERE EMP.EID = WORK.EID AND DEP.DID = WORK.DID AND DNAME = 'IT';
+SELECT ENAME FROM EMP WHERE EID in(SELECT EID FROM WORK WHERE DID IN(SELECT DID FROM DEP WHERE DNAME = 'IT' ));
+
+Display the emp who works on which Dep
+SELECT ENAME, DNAME FROM EMP,DEP,WORK WHERE EMP.EID = WORK.EID AND DEP.DID = WORK.DID;
+SELECT ENAME, DNAME FROM EMP,DEP,WORK WHERE DEP.DID = WORK.DID AND EMP.EID = WORK.EID;
+
+Display the record of the employee who is working on IT and whose salary > 160000
+SELECT EMP.* FROM EMP,DEP,WORK WHERE EMP.EID=WORK.EID AND DEP.DID=WORK.DID AND DNAME='IT' AND SALARY > 160000;
+

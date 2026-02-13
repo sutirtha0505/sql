@@ -1,0 +1,140 @@
+EMPLOYEE (ID, NAME, DOB, SALARY, DEPARTMENT)
+ID          NAME        DOB         SALARY      DEPARTMENT
+1           John        1990-01-01  50000       HR
+2           Jane        1991-01-01  60000       IT
+3           Bob         1992-01-01  70000       HR
+4           Alice       1993-01-01  80000       IT
+5           Charlie     1994-01-01  90000       HR
+6           David       1995-01-01  100000      IT
+7           Eve         1996-01-01  110000      HR
+8           Frank       1997-01-01  120000      IT
+9           Grace       1998-01-01  130000      HR
+10          Heidi       1999-01-01  140000      IT
+
+This is the Table
+
+mysql> USE exam_practice;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+
+CREATE TABLE EMPLOYEE(
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    NAME VARCHAR(255),
+    DOB DATE,
+    SALARY DECIMAL(10,2),
+    DEPARTMENT VARCHAR(255),
+    CITY VARCHAR(255)
+);
+
+
+mysql> DESC EMPLOYEE;
++------------+---------------+------+-----+---------+----------------+
+| Field      | Type          | Null | Key | Default | Extra          |
++------------+---------------+------+-----+---------+----------------+
+| ID         | int           | NO   | PRI | NULL    | auto_increment |
+| NAME       | varchar(255)  | YES  |     | NULL    |                |
+| DOB        | date          | YES  |     | NULL    |                |
+| SALARY     | decimal(10,2) | YES  |     | NULL    |                |
+| DEPARTMENT | varchar(255)  | YES  |     | NULL    |                |
+| CITY       | varchar(255)  | YES  |     | NULL    |                |
++------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.003 sec)
+
+mysql> INSERT INTO EMPLOYEE(NAME, DOB, SALARY, DEPARTMENT, CITY) VALUES
+    -> ('John', '1990-01-01', 50000, 'HR', 'Kolkata'),
+    -> ('Jane', '1991-01-01', 60000, 'IT', 'Mumbai'),
+    -> ('Bob', '1992-01-01', 70000, 'HR', 'Delhi'),
+    -> ('Alice', '1993-01-01', 80000, 'IT', 'Bangalore'),
+    -> ('Charlie', '1994-01-01', 90000, 'HR', 'Chennai'),
+    -> ('David', '1995-01-01', 100000, 'IT', 'Hyderabad'),
+    -> ('Eve', '1996-01-01', 110000, 'HR', 'Pune'),
+    -> ('Frank', '1997-01-01', 120000, 'IT', 'Ahmedabad'),
+    -> ('Grace', '1998-01-01', 130000, 'HR', 'Mumbai'),
+    -> ('Heidi', '1999-01-01', 140000, 'IT', 'Delhi');
+Query OK, 10 rows affected (0.005 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM EMPLOYEE;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  1 | John    | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob     | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+---------+------------+-----------+------------+-----------+
+10 rows in set (0.000 sec)
+
+mysql> SELECT * FROM EMPLOYEE WHERE CITY='Kolkata';
++----+------+------------+----------+------------+---------+
+| ID | NAME | DOB        | SALARY   | DEPARTMENT | CITY    |
++----+------+------------+----------+------------+---------+
+|  1 | John | 1990-01-01 | 50000.00 | HR         | Kolkata |
++----+------+------------+----------+------------+---------+
+1 row in set (0.001 sec)
+
+mysql> SELECT * FROM EMPLOYEE WHERE CITY='Delhi';
++----+-------+------------+-----------+------------+-------+
+| ID | NAME  | DOB        | SALARY    | DEPARTMENT | CITY  |
++----+-------+------------+-----------+------------+-------+
+|  3 | Bob   | 1992-01-01 |  70000.00 | HR         | Delhi |
+| 10 | Heidi | 1999-01-01 | 140000.00 | IT         | Delhi |
++----+-------+------------+-----------+------------+-------+
+2 rows in set (0.000 sec)
+
+mysql> SELECT * FROM EMPLOYEE WHERE SALARY > 70000;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+---------+------------+-----------+------------+-----------+
+7 rows in set (0.003 sec)
+
+mysql> SELECT * FROM EMPLOYEE ORDER BY SALARY;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+|  1 | John    | 1990-01-01 |  50000.00 | HR         | Kolkata   |
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  3 | Bob     | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
++----+---------+------------+-----------+------------+-----------+
+10 rows in set (0.001 sec)
+
+mysql> SELECT * FROM EMPLOYEE ORDER BY SALARY DESC;
++----+---------+------------+-----------+------------+-----------+
+| ID | NAME    | DOB        | SALARY    | DEPARTMENT | CITY      |
++----+---------+------------+-----------+------------+-----------+
+| 10 | Heidi   | 1999-01-01 | 140000.00 | IT         | Delhi     |
+|  9 | Grace   | 1998-01-01 | 130000.00 | HR         | Mumbai    |
+|  8 | Frank   | 1997-01-01 | 120000.00 | IT         | Ahmedabad |
+|  7 | Eve     | 1996-01-01 | 110000.00 | HR         | Pune      |
+|  6 | David   | 1995-01-01 | 100000.00 | IT         | Hyderabad |
+|  5 | Charlie | 1994-01-01 |  90000.00 | HR         | Chennai   |
+|  4 | Alice   | 1993-01-01 |  80000.00 | IT         | Bangalore |
+|  3 | Bob     | 1992-01-01 |  70000.00 | HR         | Delhi     |
+|  2 | Jane    | 1991-01-01 |  60000.00 | IT         | Mumbai    |
+|  1 | John    | 1990-01-01 |  50000.00 | HR         | Kolkata   |
++----+---------+------------+-----------+------------+-----------+
+10 rows in set (0.001 sec)
+
